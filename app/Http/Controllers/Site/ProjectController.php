@@ -7,15 +7,14 @@ use App\Http\Controllers\Controller;
 use App\Models\Project;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
-use Inertia\Response;
+use Illuminate\View\View;
 
 class ProjectController extends Controller
 {
     /**
      * Show the portfolio, optionally filtered by category.
      */
-    public function index(Request $request): Response
+    public function index(Request $request): View
     {
         $category = ProjectCategory::tryFrom($request->string('category')->toString());
 
@@ -25,7 +24,7 @@ class ProjectController extends Controller
             ->paginate(9)
             ->withQueryString();
 
-        return Inertia::render('public/Projects', [
+        return view('public.projects.index', [
             'projects' => $projects,
             'categories' => ProjectCategory::options(),
             'activeCategory' => $category?->value,
@@ -35,7 +34,7 @@ class ProjectController extends Controller
     /**
      * Show a single project case study.
      */
-    public function show(Project $project): Response
+    public function show(Project $project): View
     {
         $related = Project::query()
             ->where('category', $project->category)
@@ -44,7 +43,7 @@ class ProjectController extends Controller
             ->take(3)
             ->get();
 
-        return Inertia::render('public/ProjectShow', [
+        return view('public.projects.show', [
             'project' => $project,
             'related' => $related,
         ]);

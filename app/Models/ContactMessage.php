@@ -3,14 +3,20 @@
 namespace App\Models;
 
 use App\Enums\ContactStatus;
+use Database\Factories\ContactMessageFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
+ * @property int|null $user_id
  * @property string $name
+ * @property string $subject
  * @property string $email
  * @property string|null $phone
  * @property string|null $company
@@ -18,12 +24,12 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $budget
  * @property string $message
  * @property ContactStatus $status
- * @property \Illuminate\Support\Carbon|null $replied_at
+ * @property Carbon|null $replied_at
  */
-#[Fillable(['name', 'email', 'phone', 'company', 'service_interest', 'budget', 'message', 'status', 'replied_at'])]
+#[Fillable(['user_id', 'name', 'subject', 'email', 'phone', 'company', 'service_interest', 'budget', 'message', 'status', 'replied_at'])]
 class ContactMessage extends Model
 {
-    /** @use HasFactory<\Database\Factories\ContactMessageFactory> */
+    /** @use HasFactory<ContactMessageFactory> */
     use HasFactory;
 
     /**
@@ -39,6 +45,26 @@ class ContactMessage extends Model
         ];
     }
 
+    public function events(): HasMany
+    {
+        return $this->hasMany(ContactMessageEvent::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function replies(): HasMany
+    {
+        return $this->hasMany(ContactMessageReply::class);
+    }
+
+    public function notes(): HasMany
+    {
+        return $this->hasMany(ContactMessageNote::class);
+    }
+
     /**
      * Limit the query to messages that still need a reply.
      *
@@ -47,16 +73,10 @@ class ContactMessage extends Model
      */
     public function scopeOpen(Builder $query): Builder
     {
-        return $query->whereIn('status', [ContactStatus::New->value, ContactStatus::Read->value]);
-    }
-
-    /**
-     * Mark a new message as read.
-     */
-    public function markAsRead(): void
-    {
-        if ($this->status === ContactStatus::New) {
-            $this->update(['status' => ContactStatus::Read]);
-        }
+        return $query->whereIn('status', [
+            ContactStatus::New->value,
+            ContactStatus::Read->value,
+            ContactStatus::InProgress->value,
+        ]);
     }
 }

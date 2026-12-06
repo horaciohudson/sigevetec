@@ -10,6 +10,7 @@ use App\Models\Project;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -21,6 +22,8 @@ class ProjectController extends Controller
      */
     public function index(Request $request): Response
     {
+        Gate::authorize('viewAny', Project::class);
+
         $category = ProjectCategory::tryFrom($request->string('category')->toString());
         $search = trim($request->string('search')->toString());
 
@@ -51,6 +54,8 @@ class ProjectController extends Controller
      */
     public function create(): Response
     {
+        Gate::authorize('create', Project::class);
+
         return Inertia::render('admin/Projects/Form', [
             'project' => null,
             'categories' => ProjectCategory::options(),
@@ -62,6 +67,8 @@ class ProjectController extends Controller
      */
     public function store(StoreProjectRequest $request): RedirectResponse
     {
+        Gate::authorize('create', Project::class);
+
         $project = Project::query()->create($this->attributes($request->validated()));
 
         Inertia::flash('toast', [
@@ -77,6 +84,8 @@ class ProjectController extends Controller
      */
     public function edit(Project $project): Response
     {
+        Gate::authorize('update', $project);
+
         return Inertia::render('admin/Projects/Form', [
             'project' => $project,
             'categories' => ProjectCategory::options(),
@@ -88,6 +97,8 @@ class ProjectController extends Controller
      */
     public function update(UpdateProjectRequest $request, Project $project): RedirectResponse
     {
+        Gate::authorize('update', $project);
+
         $project->update($this->attributes($request->validated(), $project));
 
         Inertia::flash('toast', [
@@ -103,6 +114,8 @@ class ProjectController extends Controller
      */
     public function destroy(Project $project): RedirectResponse
     {
+        Gate::authorize('delete', $project);
+
         $project->delete();
 
         Inertia::flash('toast', [

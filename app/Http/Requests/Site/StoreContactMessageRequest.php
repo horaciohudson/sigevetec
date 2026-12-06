@@ -24,6 +24,7 @@ class StoreContactMessageRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:120'],
+            'subject' => ['required', 'string', 'max:180'],
             'email' => ['required', 'string', 'email', 'max:190'],
             'phone' => ['nullable', 'string', 'max:30'],
             'company' => ['nullable', 'string', 'max:150'],
@@ -43,6 +44,7 @@ class StoreContactMessageRequest extends FormRequest
     {
         return [
             'name.required' => 'Informe seu nome.',
+            'subject.required' => 'Informe o assunto.',
             'email.required' => 'Informe seu e-mail.',
             'email.email' => 'Informe um e-mail válido.',
             'message.required' => 'Conte um pouco sobre o projeto.',

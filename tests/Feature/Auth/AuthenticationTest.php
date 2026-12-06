@@ -55,10 +55,60 @@ test('users can not authenticate with invalid password', function () {
 
 test('users can logout', function () {
     $user = User::factory()->create();
+    $oldToken = csrf_token();
 
     $response = $this->actingAs($user)->post(route('logout'));
 
     $response->assertRedirect(route('home'));
+
+    $this->assertGuest();
+    expect(csrf_token())->not->toBe($oldToken);
+});
+
+test('users can logout from a public page and protected responses are not cacheable', function () {
+    $user = User::factory()->create();
+
+    $response = $this->actingAs($user)
+        ->get(route('home'))
+        ->assertOk()
+        ->assertHeader('Pragma', 'no-cache')
+        ->assertHeader('Expires', '0');
+
+    expect($response->headers->get('Cache-Control'))
+        ->toContain('no-store')
+        ->toContain('no-cache')
+        ->toContain('must-revalidate')
+        ->toContain('max-age=0');
+
+    $this->actingAs($user)
+        ->post(route('logout'))
+        ->assertRedirect(route('home'));
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('Entrar')
+        ->assertDontSee('Sair');
+});
+
+test('users cannot access the dashboard after logout', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->post(route('logout'))
+        ->assertRedirect(route('home'));
+
+    $this->get(route('dashboard'))
+        ->assertRedirect(route('login'));
+
+    $this->assertGuest();
+});
+
+test('administrators use the same logout mechanism as regular users', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->post(route('logout'))
+        ->assertRedirect(route('home'));
 
     $this->assertGuest();
 });

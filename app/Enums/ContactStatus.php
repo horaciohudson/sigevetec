@@ -6,6 +6,7 @@ enum ContactStatus: string
 {
     case New = 'new';
     case Read = 'read';
+    case InProgress = 'in_progress';
     case Replied = 'replied';
     case Archived = 'archived';
 
@@ -14,6 +15,7 @@ enum ContactStatus: string
         return match ($this) {
             self::New => 'Nova',
             self::Read => 'Lida',
+            self::InProgress => 'Em atendimento',
             self::Replied => 'Respondida',
             self::Archived => 'Arquivada',
         };
@@ -21,7 +23,7 @@ enum ContactStatus: string
 
     public function isOpen(): bool
     {
-        return in_array($this, [self::New, self::Read], true);
+        return in_array($this, [self::New, self::Read, self::InProgress], true);
     }
 
     /**

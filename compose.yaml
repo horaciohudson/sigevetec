@@ -1,0 +1,152 @@
+name: sigevetec
+
+services:
+  app:
+    image: ${SIGEVETEC_APP_IMAGE:-sigevetec-app}:${SIGEVETEC_IMAGE_TAG:-local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: app
+      args:
+        APP_COMMIT: ${APP_COMMIT:-local}
+    env_file:
+      - ${SIGEVETEC_ENV_FILE:-.env.docker}
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      LOG_CHANNEL: stderr
+    depends_on:
+      mysql:
+        condition: service_healthy
+    expose:
+      - "9000"
+    volumes:
+      - sigevetec_storage_public:/var/www/html/storage/app/public
+    networks:
+      - sigevetec_internal
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "php artisan about --only=Application >/dev/null 2>&1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  nginx:
+    image: ${SIGEVETEC_NGINX_IMAGE:-sigevetec-nginx}:${SIGEVETEC_IMAGE_TAG:-local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: nginx
+      args:
+        APP_COMMIT: ${APP_COMMIT:-local}
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SIGEVETEC_HTTP_PORT:-8080}:80"
+    volumes:
+      - sigevetec_storage_public:/var/www/html/storage/app/public:ro
+    networks:
+      - sigevetec_internal
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --spider http://127.0.0.1/nginx-health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  mysql:
+    image: mysql:8.4
+    ports:
+      - "127.0.0.1:3307:3306"
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-sigevetec}
+      MYSQL_USER: ${DB_USERNAME:-sigevetec}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.docker}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env.docker}
+      MYSQL_CHARSET: utf8mb4
+      MYSQL_COLLATION: utf8mb4_unicode_ci
+    volumes:
+      - sigevetec_mysql_data:/var/lib/mysql
+    networks:
+      - sigevetec_internal
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  worker:
+    profiles: ["processing"]
+    image: ${SIGEVETEC_APP_IMAGE:-sigevetec-app}:${SIGEVETEC_IMAGE_TAG:-local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: app
+      args:
+        APP_COMMIT: ${APP_COMMIT:-local}
+    env_file:
+      - ${SIGEVETEC_ENV_FILE:-.env.docker}
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      LOG_CHANNEL: stderr
+    command: ["php", "artisan", "queue:work", "database", "--sleep=3", "--tries=3", "--timeout=90"]
+    depends_on:
+      app:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+    volumes:
+      - sigevetec_storage_public:/var/www/html/storage/app/public
+    networks:
+      - sigevetec_internal
+    restart: unless-stopped
+
+  scheduler:
+    profiles: ["processing"]
+    image: ${SIGEVETEC_APP_IMAGE:-sigevetec-app}:${SIGEVETEC_IMAGE_TAG:-local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: app
+      args:
+        APP_COMMIT: ${APP_COMMIT:-local}
+    env_file:
+      - ${SIGEVETEC_ENV_FILE:-.env.docker}
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      LOG_CHANNEL: stderr
+    command: ["sh", "-c", "while true; do php artisan schedule:run --verbose --no-interaction; sleep 60; done"]
+    depends_on:
+      app:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+    volumes:
+      - sigevetec_storage_public:/var/www/html/storage/app/public
+    networks:
+      - sigevetec_internal
+    restart: unless-stopped
+
+networks:
+  sigevetec_internal:
+    driver: bridge
+
+volumes:
+  sigevetec_mysql_data:
+    name: sigevetec_mysql_data
+  sigevetec_storage_public:
+    name: sigevetec_storage_public

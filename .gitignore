@@ -13,8 +13,15 @@
 /vendor
 .DS_Store
 .env
+.env.docker
 .env.backup
 .env.production
+/backups/
+*.sql
+*.dump
+*.bak
+/storage/inertia-devtools/
+/storage/logs/*.log
 .phpactor.json
 .phpunit.result.cache
 Homestead.json

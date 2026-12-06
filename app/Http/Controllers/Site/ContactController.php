@@ -2,49 +2,51 @@
 
 namespace App\Http\Controllers\Site;
 
-use App\Enums\ContactStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Site\StoreContactMessageRequest;
-use App\Models\ContactMessage;
-use App\Models\Project;
 use App\Models\Service;
+use App\Models\SiteSection;
+use App\Models\SiteSetting;
+use App\Services\ContactMessageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
-use Inertia\Response;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\View\View;
 
 class ContactController extends Controller
 {
     /**
      * Show the contact page.
      */
-    public function create(Request $request): Response
+    public function create(Request $request): View
     {
-        return Inertia::render('public/Contact', [
+        $sections = Schema::hasTable('site_sections')
+            ? SiteSection::query()->forPage('contact')->enabled()->ordered()->get()->keyBy('key')
+            : collect();
+
+        return view('public.contact', [
+            'siteSetting' => SiteSetting::current(),
             'services' => Service::query()->ordered()->pluck('title'),
             'selectedService' => $request->string('servico')->toString() ?: null,
-            'stats' => [
-                'projects' => Project::query()->count(),
-                'clients' => Project::query()->distinct()->count('client'),
-            ],
+            'sections' => $sections,
         ]);
     }
 
     /**
      * Store a new contact request.
      */
-    public function store(StoreContactMessageRequest $request): RedirectResponse
+    public function store(StoreContactMessageRequest $request, ContactMessageService $messages): RedirectResponse
     {
-        ContactMessage::query()->create([
-            ...$request->safe()->except('website'),
-            'status' => ContactStatus::New,
-        ]);
+        $messages->create(
+            $request->safe()->except('website'),
+            $request->user(),
+        );
 
-        Inertia::flash('toast', [
-            'type' => 'success',
-            'message' => 'Recebemos sua mensagem. Nossa equipe responde em até 1 dia útil.',
-        ]);
-
-        return to_route('contact.create');
+        return to_route('contact.create')
+            ->with(
+                'success',
+                SiteSetting::current()?->contact_confirmation_message
+                    ?: 'Recebemos sua mensagem.',
+            );
     }
 }

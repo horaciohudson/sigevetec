@@ -43,6 +43,16 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'canAccessAdmin' => fn (): bool => $request->user()?->hasPermission('content.access') ?? false,
+            'canManageUsers' => fn (): bool => $request->user()?->hasPermission('users.view') ?? false,
+            'canManageMail' => fn (): bool => $request->user()?->hasPermission('settings.mail.manage') ?? false,
+            'canManageSiteSettings' => fn (): bool => $request->user()?->hasPermission('site_settings.view') ?? false,
+            'canManageInstitutionalContent' => fn (): bool => $request->user()?->hasPermission('institutional_content.view') ?? false,
+            'canManagePortfolio' => fn (): bool => $request->user()?->hasPermission('portfolio.view') ?? false,
+            'flash' => [
+                'status' => fn (): ?string => $request->session()->get('status'),
+                'mailTest' => fn (): ?array => $request->session()->get('mail_test'),
+            ],
             'unreadMessages' => fn (): int => $request->user()
                 ? ContactMessage::query()->where('status', ContactStatus::New)->count()
                 : 0,

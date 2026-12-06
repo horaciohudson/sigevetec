@@ -10,6 +10,15 @@ export type User = {
     [key: string]: unknown;
 };
 
+export type AdminUser = User & {
+    is_active: boolean;
+    roles: Array<{
+        id: number;
+        name: string;
+        slug: string;
+    }>;
+};
+
 export type Auth = {
     user: User;
 };

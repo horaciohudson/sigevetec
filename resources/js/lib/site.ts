@@ -53,14 +53,17 @@ export const projectAccents: Record<
 export const statusStyles: Record<
     string,
     { badge: string; dot: string }
-> = {
-    new: {
+> = {    new: {
         badge: 'border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300',
         dot: 'bg-cyan-500',
     },
     read: {
         badge: 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300',
         dot: 'bg-amber-500',
+    },
+    in_progress: {
+        badge: 'border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300',
+        dot: 'bg-violet-500',
     },
     replied: {
         badge: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
@@ -70,6 +73,14 @@ export const statusStyles: Record<
         badge: 'border-slate-400/30 bg-slate-500/10 text-slate-600 dark:text-slate-300',
         dot: 'bg-slate-400',
     },
+};
+
+export const contactStatusLabels: Record<string, string> = {
+    new: 'Nova',
+    read: 'Lida',
+    in_progress: 'Em atendimento',
+    replied: 'Respondida',
+    archived: 'Arquivada',
 };
 
 export function formatCurrency(value: number | null): string | null {

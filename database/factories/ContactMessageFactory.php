@@ -22,12 +22,14 @@ class ContactMessageFactory extends Factory
             ContactStatus::New,
             ContactStatus::New,
             ContactStatus::Read,
+            ContactStatus::InProgress,
             ContactStatus::Replied,
             ContactStatus::Archived,
         ]);
 
         return [
             'name' => fake()->name(),
+            'subject' => fake()->sentence(4),
             'email' => fake()->safeEmail(),
             'phone' => fake()->optional()->phoneNumber(),
             'company' => fake()->optional()->company(),

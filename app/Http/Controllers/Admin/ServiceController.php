@@ -8,6 +8,7 @@ use App\Http\Requests\Admin\UpdateServiceRequest;
 use App\Models\Service;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -19,6 +20,8 @@ class ServiceController extends Controller
      */
     public function index(): Response
     {
+        Gate::authorize('viewAny', Service::class);
+
         return Inertia::render('admin/Services/Index', [
             'services' => Service::query()->ordered()->get(),
         ]);
@@ -29,6 +32,8 @@ class ServiceController extends Controller
      */
     public function create(): Response
     {
+        Gate::authorize('create', Service::class);
+
         return Inertia::render('admin/Services/Form', [
             'service' => null,
         ]);
@@ -39,6 +44,8 @@ class ServiceController extends Controller
      */
     public function store(StoreServiceRequest $request): RedirectResponse
     {
+        Gate::authorize('create', Service::class);
+
         Service::query()->create($this->attributes($request->validated()));
 
         Inertia::flash('toast', [
@@ -54,6 +61,8 @@ class ServiceController extends Controller
      */
     public function edit(Service $service): Response
     {
+        Gate::authorize('update', $service);
+
         return Inertia::render('admin/Services/Form', [
             'service' => $service,
         ]);
@@ -64,6 +73,8 @@ class ServiceController extends Controller
      */
     public function update(UpdateServiceRequest $request, Service $service): RedirectResponse
     {
+        Gate::authorize('update', $service);
+
         $service->update($this->attributes($request->validated(), $service));
 
         Inertia::flash('toast', [
@@ -79,6 +90,8 @@ class ServiceController extends Controller
      */
     public function destroy(Service $service): RedirectResponse
     {
+        Gate::authorize('delete', $service);
+
         $service->delete();
 
         Inertia::flash('toast', [

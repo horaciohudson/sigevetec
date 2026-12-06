@@ -20,6 +20,7 @@ class ContactMessageSeeder extends Seeder
         $messages = [
             [
                 'name' => 'Mariana Costa',
+                'subject' => 'Sistema de controle de produção',
                 'email' => 'mariana.costa@frigorificoideal.com.br',
                 'phone' => '(48) 99812-4477',
                 'company' => 'Frigorífico Ideal',
@@ -31,6 +32,7 @@ class ContactMessageSeeder extends Seeder
             ],
             [
                 'name' => 'Rafael Menezes',
+                'subject' => 'Loja virtual com clube de assinatura',
                 'email' => 'rafael@vinhosecaminhos.com',
                 'phone' => '(51) 99344-1020',
                 'company' => 'Vinhos & Caminhos',
@@ -42,6 +44,7 @@ class ContactMessageSeeder extends Seeder
             ],
             [
                 'name' => 'Paula Andrade',
+                'subject' => 'MVP de agendamento online',
                 'email' => 'paula.andrade@conectasaude.com',
                 'phone' => '(11) 98876-2311',
                 'company' => 'Conecta Saúde',
@@ -53,6 +56,7 @@ class ContactMessageSeeder extends Seeder
             ],
             [
                 'name' => 'Eduardo Lima',
+                'subject' => 'Integração com marketplace',
                 'email' => 'eduardo.lima@transportadoralima.com.br',
                 'phone' => '(41) 99120-8890',
                 'company' => 'Transportadora Lima',
@@ -64,6 +68,7 @@ class ContactMessageSeeder extends Seeder
             ],
             [
                 'name' => 'Camila Ferreira',
+                'subject' => 'Dashboard para gestão escolar',
                 'email' => 'camila@colegioatlas.com.br',
                 'phone' => '(31) 99765-3344',
                 'company' => 'Colégio Atlas',
@@ -75,6 +80,7 @@ class ContactMessageSeeder extends Seeder
             ],
             [
                 'name' => 'Bruno Tavares',
+                'subject' => 'Avaliação de arquitetura SaaS',
                 'email' => 'bruno@startupfoco.io',
                 'phone' => null,
                 'company' => 'Foco',
@@ -86,6 +92,7 @@ class ContactMessageSeeder extends Seeder
             ],
             [
                 'name' => 'Juliana Prado',
+                'subject' => 'Landing page de campanha',
                 'email' => 'juliana.prado@mercadoverde.com.br',
                 'phone' => '(62) 99230-6712',
                 'company' => 'Mercado Verde',

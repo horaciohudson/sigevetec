@@ -21,6 +21,11 @@ declare module '@inertiajs/core' {
             auth: Auth;
             sidebarOpen: boolean;
             unreadMessages: number;
+            canAccessAdmin: boolean;
+            canManageUsers: boolean;
+            canManageMail: boolean;
+            canManageSiteSettings: boolean;
+            canManagePortfolio: boolean;
             [key: string]: unknown;
         };
     }

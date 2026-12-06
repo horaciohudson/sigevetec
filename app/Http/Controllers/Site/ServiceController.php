@@ -4,17 +4,16 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Models\Service;
-use Inertia\Inertia;
-use Inertia\Response;
+use Illuminate\View\View;
 
 class ServiceController extends Controller
 {
     /**
      * Show every service offered by the company.
      */
-    public function __invoke(): Response
+    public function __invoke(): View
     {
-        return Inertia::render('public/Services', [
+        return view('public.services.index', [
             'services' => Service::query()->ordered()->get(),
         ]);
     }

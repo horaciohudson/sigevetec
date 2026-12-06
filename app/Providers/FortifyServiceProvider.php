@@ -4,8 +4,10 @@ namespace App\Providers;
 
 use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -31,6 +33,7 @@ class FortifyServiceProvider extends ServiceProvider
     {
         $this->configureActions();
         $this->configureViews();
+        $this->configureNotifications();
         $this->configureRateLimiting();
     }
 
@@ -50,7 +53,7 @@ class FortifyServiceProvider extends ServiceProvider
     {
         Fortify::loginView(fn (Request $request) => Inertia::render('auth/Login', [
             'canResetPassword' => Features::enabled(Features::resetPasswords()),
-            'status' => $request->session()->get('status'),
+            'status' => $request->session()->get('status') ?? $request->session()->get('session_expired'),
         ]));
 
         Fortify::resetPasswordView(fn (Request $request) => Inertia::render('auth/ResetPassword', [
@@ -74,6 +77,27 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::twoFactorChallengeView(fn () => Inertia::render('auth/TwoFactorChallenge'));
 
         Fortify::confirmPasswordView(fn () => Inertia::render('auth/ConfirmPassword'));
+    }
+
+    /**
+     * Configure the native Laravel verification notification presentation.
+     */
+    private function configureNotifications(): void
+    {
+        VerifyEmail::toMailUsing(function (mixed $notifiable, string $verificationUrl): MailMessage {
+            return (new MailMessage)
+                ->subject('Confirme seu endereço de e-mail — SIGEVETEC')
+                ->view('emails.verify-email', [
+                    'user' => $notifiable,
+                    'verificationUrl' => $verificationUrl,
+                    'expirationMinutes' => config('auth.verification.expire', 60),
+                ])
+                ->text('emails.verify-email-text', [
+                    'user' => $notifiable,
+                    'verificationUrl' => $verificationUrl,
+                    'expirationMinutes' => config('auth.verification.expire', 60),
+                ]);
+        });
     }
 
     /**
