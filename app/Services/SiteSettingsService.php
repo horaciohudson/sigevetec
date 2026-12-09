@@ -64,7 +64,9 @@ class SiteSettingsService
             return $savedSetting;
         } catch (\Throwable $exception) {
             foreach ($newPaths as $newPath) {
-                $disk->delete($newPath);
+                if (is_string($newPath)) {
+                    $disk->delete($newPath);
+                }
             }
 
             throw $exception;

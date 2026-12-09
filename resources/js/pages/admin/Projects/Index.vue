@@ -179,9 +179,8 @@ function destroyProject(project: Project): void {
                                     "
                                 >
                                     {{
-                                        projectCategoryLabels[
-                                            project.category
-                                        ]?.short ?? project.category
+                                        projectCategoryLabels[project.category]
+                                            ?.short ?? project.category
                                     }}
                                 </span>
                             </td>
@@ -193,12 +192,17 @@ function destroyProject(project: Project): void {
                                     v-if="project.is_featured"
                                     class="size-4 fill-amber-400 text-amber-400"
                                 />
-                                <span v-else class="text-xs text-muted-foreground">
+                                <span
+                                    v-else
+                                    class="text-xs text-muted-foreground"
+                                >
                                     —
                                 </span>
                             </td>
                             <td class="px-5 py-3">
-                                <div class="flex items-center justify-end gap-1">
+                                <div
+                                    class="flex items-center justify-end gap-1"
+                                >
                                     <Link
                                         :href="projectEdit(project.slug)"
                                         class="grid size-8 place-items-center rounded-md border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"

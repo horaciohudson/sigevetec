@@ -4,11 +4,7 @@ import { Inbox, Search } from '@lucide/vue';
 import { computed, reactive } from 'vue';
 import Pagination from '@/components/Pagination.vue';
 import { Input } from '@/components/ui/input';
-import {
-    contactStatusLabels,
-    formatDateTime,
-    statusStyles,
-} from '@/lib/site';
+import { contactStatusLabels, formatDateTime, statusStyles } from '@/lib/site';
 import { dashboard as adminDashboard } from '@/routes/admin';
 import {
     index as messagesIndex,
@@ -175,7 +171,8 @@ function statusHref(status: string | null) {
                                 <span
                                     class="rounded-full border px-2 py-0.5 text-[10px] font-medium"
                                     :class="
-                                        statusStyles[message.status]?.badge ?? ''
+                                        statusStyles[message.status]?.badge ??
+                                        ''
                                     "
                                 >
                                     {{
@@ -184,10 +181,14 @@ function statusHref(status: string | null) {
                                     }}
                                 </span>
                             </div>
-                            <p class="mt-0.5 truncate text-xs text-muted-foreground">
+                            <p
+                                class="mt-0.5 truncate text-xs text-muted-foreground"
+                            >
                                 {{ message.subject }}
                             </p>
-                            <p class="mt-0.5 truncate text-xs text-muted-foreground">
+                            <p
+                                class="mt-0.5 truncate text-xs text-muted-foreground"
+                            >
                                 {{ message.email }}
                                 <template v-if="message.company">
                                     · {{ message.company }}
@@ -217,10 +218,7 @@ function statusHref(status: string | null) {
                 </li>
             </ul>
 
-            <div
-                v-else
-                class="grid place-items-center px-6 py-16 text-center"
-            >
+            <div v-else class="grid place-items-center px-6 py-16 text-center">
                 <span
                     class="grid size-12 place-items-center rounded-full bg-muted text-muted-foreground"
                 >

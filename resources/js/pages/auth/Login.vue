@@ -31,7 +31,7 @@ defineProps<{
 
     <div
         v-if="status"
-        class="mb-4 w-full min-w-0 break-words rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-center text-sm font-medium text-amber-700 dark:text-amber-300"
+        class="mb-4 w-full min-w-0 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-center text-sm font-medium break-words text-amber-700 dark:text-amber-300"
         role="alert"
         data-test="session-expired-message"
     >
@@ -63,7 +63,9 @@ defineProps<{
             </div>
 
             <div class="grid gap-2">
-                <div class="flex min-w-0 flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between">
+                <div
+                    class="flex min-w-0 flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between"
+                >
                     <Label for="password">Senha</Label>
                     <TextLink
                         v-if="canResetPassword"

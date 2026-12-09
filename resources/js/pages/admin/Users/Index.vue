@@ -143,7 +143,9 @@ function deleteUser(user: AdminUser): void {
             </button>
         </form>
 
-        <div class="overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm">
+        <div
+            class="overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm"
+        >
             <div class="overflow-x-auto">
                 <table class="w-full min-w-[850px] text-sm">
                     <thead class="border-b bg-muted/40 text-left">
@@ -152,14 +154,22 @@ function deleteUser(user: AdminUser): void {
                             <th class="px-5 py-3 font-medium">Papel</th>
                             <th class="px-5 py-3 font-medium">Situação</th>
                             <th class="px-5 py-3 font-medium">Cadastro</th>
-                            <th class="px-5 py-3 text-right font-medium">Ações</th>
+                            <th class="px-5 py-3 text-right font-medium">
+                                Ações
+                            </th>
                         </tr>
                     </thead>
                     <tbody v-if="users.data.length > 0" class="divide-y">
-                        <tr v-for="user in users.data" :key="user.id" class="hover:bg-accent/30">
+                        <tr
+                            v-for="user in users.data"
+                            :key="user.id"
+                            class="hover:bg-accent/30"
+                        >
                             <td class="px-5 py-3">
                                 <p class="font-medium">{{ user.name }}</p>
-                                <p class="text-xs text-muted-foreground">{{ user.email }}</p>
+                                <p class="text-xs text-muted-foreground">
+                                    {{ user.email }}
+                                </p>
                             </td>
                             <td class="px-5 py-3">
                                 <span
@@ -173,18 +183,26 @@ function deleteUser(user: AdminUser): void {
                             <td class="px-5 py-3">
                                 <span
                                     class="rounded-full border px-2.5 py-0.5 text-xs font-medium"
-                                    :class="user.is_active
-                                        ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-                                        : 'border-slate-500/30 bg-slate-500/10 text-slate-600 dark:text-slate-300'"
+                                    :class="
+                                        user.is_active
+                                            ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                                            : 'border-slate-500/30 bg-slate-500/10 text-slate-600 dark:text-slate-300'
+                                    "
                                 >
                                     {{ user.is_active ? 'Ativo' : 'Inativo' }}
                                 </span>
                             </td>
                             <td class="px-5 py-3 text-muted-foreground">
-                                {{ new Date(user.created_at).toLocaleDateString('pt-BR') }}
+                                {{
+                                    new Date(
+                                        user.created_at,
+                                    ).toLocaleDateString('pt-BR')
+                                }}
                             </td>
                             <td class="px-5 py-3">
-                                <div class="flex items-center justify-end gap-1">
+                                <div
+                                    class="flex items-center justify-end gap-1"
+                                >
                                     <Link
                                         :href="userEdit({ user: user.id })"
                                         class="grid size-8 place-items-center rounded-md border text-muted-foreground hover:bg-accent hover:text-foreground"
@@ -207,10 +225,17 @@ function deleteUser(user: AdminUser): void {
                 </table>
             </div>
 
-            <div v-if="users.data.length === 0" class="grid place-items-center px-6 py-16 text-center">
+            <div
+                v-if="users.data.length === 0"
+                class="grid place-items-center px-6 py-16 text-center"
+            >
                 <Users class="size-8 text-muted-foreground" />
-                <h2 class="mt-4 text-sm font-semibold">Nenhum usuário encontrado</h2>
-                <p class="mt-1 text-sm text-muted-foreground">Ajuste os filtros ou cadastre um usuário.</p>
+                <h2 class="mt-4 text-sm font-semibold">
+                    Nenhum usuário encontrado
+                </h2>
+                <p class="mt-1 text-sm text-muted-foreground">
+                    Ajuste os filtros ou cadastre um usuário.
+                </p>
             </div>
         </div>
 

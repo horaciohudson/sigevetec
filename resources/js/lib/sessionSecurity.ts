@@ -4,7 +4,13 @@ let redirectInProgress = false;
 
 function clearTemporaryAuthenticationState(): void {
     for (const storage of [window.localStorage, window.sessionStorage]) {
-        for (const key of ['auth', 'token', 'access_token', 'refresh_token', 'two_factor']) {
+        for (const key of [
+            'auth',
+            'token',
+            'access_token',
+            'refresh_token',
+            'two_factor',
+        ]) {
             storage.removeItem(key);
         }
     }
@@ -13,7 +19,7 @@ function clearTemporaryAuthenticationState(): void {
 function safeCurrentPath(): string {
     const path = `${window.location.pathname}${window.location.search}${window.location.hash}`;
 
-    return path.startsWith('/') && ! path.startsWith('//') ? path : '/';
+    return path.startsWith('/') && !path.startsWith('//') ? path : '/';
 }
 
 function redirectToLogin(): void {
@@ -34,7 +40,9 @@ function redirectToLogin(): void {
 
 export function initializeSessionSecurity(): void {
     router.on('httpException', (event) => {
-        const response = (event as CustomEvent).detail?.response as Response | undefined;
+        const response = (event as CustomEvent).detail?.response as
+            | Response
+            | undefined;
 
         if (!response || ![401, 419].includes(response.status)) {
             return;

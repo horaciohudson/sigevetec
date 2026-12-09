@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ProjectCategory;
+use Database\Factories\ProjectFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -25,7 +26,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Fillable(['title', 'slug', 'client', 'category', 'summary', 'description', 'stack', 'accent', 'year', 'url', 'is_featured'])]
 class Project extends Model
 {
-    /** @use HasFactory<\Database\Factories\ProjectFactory> */
+    /** @use HasFactory<ProjectFactory> */
     use HasFactory;
 
     /**

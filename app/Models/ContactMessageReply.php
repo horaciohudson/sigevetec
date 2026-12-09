@@ -39,11 +39,17 @@ class ContactMessageReply extends Model
         ];
     }
 
+    /**
+     * @return BelongsTo<ContactMessage, $this>
+     */
     public function contactMessage(): BelongsTo
     {
         return $this->belongsTo(ContactMessage::class);
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

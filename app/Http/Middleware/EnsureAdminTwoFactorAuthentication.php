@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
 use Laravel\Fortify\Features;
@@ -16,9 +17,15 @@ class EnsureAdminTwoFactorAuthentication
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if ($request->user()?->hasPermission('admin.access')
+        $user = $request->user();
+
+        if (! $user instanceof User) {
+            return $next($request);
+        }
+
+        if ($user->hasPermission('admin.access')
             && Features::enabled(Features::twoFactorAuthentication())
-            && ! $request->user()?->hasEnabledTwoFactorAuthentication()) {
+            && ! $user->hasEnabledTwoFactorAuthentication()) {
             $path = $request->getRequestUri();
 
             if (str_starts_with($path, '/admin/') && ! str_starts_with($path, '//')) {

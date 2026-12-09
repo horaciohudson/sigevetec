@@ -44,7 +44,7 @@ class HomeDemoContentService
                 ->where('page', 'home')
                 ->get()
                 ->each(function (SiteSection $section) use ($defaults, &$restored): void {
-                    if (! (($section->settings['is_demo'] ?? false) === true) || ! $defaults->has($section->key)) {
+                    if (! $this->isDemoSection($section) || ! $defaults->has($section->key)) {
                         return;
                     }
 
@@ -64,6 +64,13 @@ class HomeDemoContentService
         });
 
         return ['restored' => $restored];
+    }
+
+    private function isDemoSection(SiteSection $section): bool
+    {
+        $settings = $section->getAttribute('settings');
+
+        return is_array($settings) && ($settings['is_demo'] ?? false) === true;
     }
 
     /** @return array<int, array<string, mixed>> */

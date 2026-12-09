@@ -45,9 +45,9 @@ class AuditLog extends Model
             'event' => $event,
             'auditable_type' => $auditable?->getMorphClass(),
             'auditable_id' => $auditable?->getKey(),
-            'old_values' => static::sanitize($oldValues),
-            'new_values' => static::sanitize($newValues),
-            'metadata' => static::sanitize($metadata),
+            'old_values' => self::sanitize($oldValues),
+            'new_values' => self::sanitize($newValues),
+            'metadata' => self::sanitize($metadata),
         ]);
     }
 
@@ -82,6 +82,8 @@ class AuditLog extends Model
 
     /**
      * Get the user that caused this event.
+     *
+     * @return BelongsTo<User, $this>
      */
     public function actor(): BelongsTo
     {
@@ -90,6 +92,8 @@ class AuditLog extends Model
 
     /**
      * Get the model affected by this event.
+     *
+     * @return MorphTo<Model, $this>
      */
     public function auditable(): MorphTo
     {

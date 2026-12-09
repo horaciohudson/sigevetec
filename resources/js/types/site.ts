@@ -94,7 +94,11 @@ export type ClientContactMessageReply = {
 
 export type ClientContactMessageHistoryItem = {
     id: number;
-    type: 'message_received' | 'service_started' | 'message_archived' | 'message_reopened';
+    type:
+        | 'message_received'
+        | 'service_started'
+        | 'message_archived'
+        | 'message_reopened';
     label: string;
     created_at: string | null;
 };

@@ -37,9 +37,10 @@ import { index as usersIndex } from '@/routes/admin/users';
 import type { NavItem } from '@/types';
 
 const page = usePage();
-const csrfToken = document
-    .querySelector('meta[name="csrf-token"]')
-    ?.getAttribute('content') ?? '';
+const csrfToken =
+    document
+        .querySelector('meta[name="csrf-token"]')
+        ?.getAttribute('content') ?? '';
 const isAdminAreaAvailable = computed(() => page.props.canAccessAdmin);
 const dashboardUrl = computed(() =>
     isAdminAreaAvailable.value ? adminDashboard() : dashboard(),
@@ -97,7 +98,33 @@ const mainNavItems = computed<NavItem[]>(() => [
                     ]
                   : []),
               ...(page.props.canManageInstitutionalContent
-                  ? [{ title: 'Configuração inicial', href: '/admin/configuracao-inicial', icon: Landmark }, { title: 'Sobre', href: '/admin/conteudo-institucional', icon: Landmark }, { title: 'Conteúdo Institucional', href: '/admin/conteudo-institucional', icon: Landmark }, { title: 'Home', href: '/admin/conteudo-institucional/home', icon: Landmark }, { title: 'Contato', href: '/admin/conteudo-institucional/contato', icon: Landmark }]
+                  ? [
+                        {
+                            title: 'Configuração inicial',
+                            href: '/admin/configuracao-inicial',
+                            icon: Landmark,
+                        },
+                        {
+                            title: 'Sobre',
+                            href: '/admin/conteudo-institucional',
+                            icon: Landmark,
+                        },
+                        {
+                            title: 'Conteúdo Institucional',
+                            href: '/admin/conteudo-institucional',
+                            icon: Landmark,
+                        },
+                        {
+                            title: 'Home',
+                            href: '/admin/conteudo-institucional/home',
+                            icon: Landmark,
+                        },
+                        {
+                            title: 'Contato',
+                            href: '/admin/conteudo-institucional/contato',
+                            icon: Landmark,
+                        },
+                    ]
                   : []),
           ]
         : [

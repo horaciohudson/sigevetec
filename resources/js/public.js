@@ -24,7 +24,10 @@ if (menuToggle && navigation) {
     });
 
     document.addEventListener('click', (event) => {
-        if (!navigation.contains(event.target) && !menuToggle.contains(event.target)) {
+        if (
+            !navigation.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
             closeMenu();
         }
     });

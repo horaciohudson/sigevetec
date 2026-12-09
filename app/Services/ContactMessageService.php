@@ -110,7 +110,7 @@ class ContactMessageService
             return $message;
         }
 
-        $allowed = self::ALLOWED_TRANSITIONS[$message->status->value] ?? [];
+        $allowed = self::ALLOWED_TRANSITIONS[$message->status->value];
 
         if (! in_array($status, $allowed, true)) {
             throw new DomainException(sprintf(

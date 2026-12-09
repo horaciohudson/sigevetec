@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Models\PortfolioCategory;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -12,6 +14,9 @@ class UpdatePortfolioCategoryRequest extends FormRequest
         return $this->user()?->hasPermission('portfolio.update') ?? false;
     }
 
+    /**
+     * @return array<string, ValidationRule|array<mixed>|string>
+     */
     public function rules(): array
     {
         $category = $this->route('portfolioCategory');
@@ -22,7 +27,9 @@ class UpdatePortfolioCategoryRequest extends FormRequest
                 'nullable',
                 'string',
                 'max:120',
-                Rule::unique('portfolio_categories', 'slug')->ignore($category?->getKey()),
+                Rule::unique('portfolio_categories', 'slug')->ignore(
+                    $category instanceof PortfolioCategory ? $category->getKey() : null,
+                ),
             ],
             'description' => ['nullable', 'string', 'max:1000'],
             'sort_order' => ['integer', 'min:0', 'max:9999'],

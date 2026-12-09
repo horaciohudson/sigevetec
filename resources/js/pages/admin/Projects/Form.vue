@@ -84,7 +84,9 @@ function submit(): void {
                 <div
                     class="space-y-4 rounded-xl border bg-card p-5 text-card-foreground shadow-sm"
                 >
-                    <h2 class="text-sm font-semibold">Informações principais</h2>
+                    <h2 class="text-sm font-semibold">
+                        Informações principais
+                    </h2>
 
                     <div class="grid gap-4 sm:grid-cols-2">
                         <div class="grid gap-2">

@@ -81,7 +81,10 @@ function submitPassword(): void {
 
     <div class="flex h-full flex-1 flex-col gap-5 overflow-x-auto p-4">
         <div>
-            <Link :href="usersIndex()" class="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+            <Link
+                :href="usersIndex()"
+                class="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+            >
                 <ArrowLeft class="size-4" />
                 Voltar para usuários
             </Link>
@@ -99,41 +102,80 @@ function submitPassword(): void {
                 <div class="grid gap-4 sm:grid-cols-2">
                     <div class="grid gap-2 sm:col-span-2">
                         <Label for="name">Nome</Label>
-                        <Input id="name" v-model="form.name" name="name" required />
+                        <Input
+                            id="name"
+                            v-model="form.name"
+                            name="name"
+                            required
+                        />
                         <InputError :message="form.errors.name" />
                     </div>
                     <div class="grid gap-2 sm:col-span-2">
                         <Label for="email">E-mail</Label>
-                        <Input id="email" v-model="form.email" name="email" type="email" required />
+                        <Input
+                            id="email"
+                            v-model="form.email"
+                            name="email"
+                            type="email"
+                            required
+                        />
                         <InputError :message="form.errors.email" />
                     </div>
                     <div class="grid gap-2">
                         <Label for="role">Papel</Label>
-                        <select id="role" v-model="form.role" class="h-9 rounded-md border border-input bg-transparent px-3 text-sm">
-                            <option v-for="role in roles" :key="role.id" :value="role.slug">
+                        <select
+                            id="role"
+                            v-model="form.role"
+                            class="h-9 rounded-md border border-input bg-transparent px-3 text-sm"
+                        >
+                            <option
+                                v-for="role in roles"
+                                :key="role.id"
+                                :value="role.slug"
+                            >
                                 {{ role.name }}
                             </option>
                         </select>
                         <InputError :message="form.errors.role" />
                     </div>
-                    <label v-if="isEditing" class="flex items-center gap-2 pt-2 text-sm">
-                        <input v-model="form.is_active" type="checkbox" class="size-4 accent-primary" />
+                    <label
+                        v-if="isEditing"
+                        class="flex items-center gap-2 pt-2 text-sm"
+                    >
+                        <input
+                            v-model="form.is_active"
+                            type="checkbox"
+                            class="size-4 accent-primary"
+                        />
                         Usuário ativo
                     </label>
                 </div>
             </div>
 
-            <div v-if="!isEditing" class="space-y-4 rounded-xl border bg-card p-5 shadow-sm">
+            <div
+                v-if="!isEditing"
+                class="space-y-4 rounded-xl border bg-card p-5 shadow-sm"
+            >
                 <h2 class="text-sm font-semibold">Senha inicial</h2>
                 <div class="grid gap-4 sm:grid-cols-2">
                     <div class="grid gap-2">
                         <Label for="password">Senha</Label>
-                        <PasswordInput id="password" v-model="form.password" name="password" required />
+                        <PasswordInput
+                            id="password"
+                            v-model="form.password"
+                            name="password"
+                            required
+                        />
                         <InputError :message="form.errors.password" />
                     </div>
                     <div class="grid gap-2">
                         <Label for="password_confirmation">Confirmação</Label>
-                        <PasswordInput id="password_confirmation" v-model="form.password_confirmation" name="password_confirmation" required />
+                        <PasswordInput
+                            id="password_confirmation"
+                            v-model="form.password_confirmation"
+                            name="password_confirmation"
+                            required
+                        />
                     </div>
                 </div>
             </div>
@@ -143,24 +185,44 @@ function submitPassword(): void {
                     <Save class="size-4" />
                     {{ form.processing ? 'Salvando...' : 'Salvar usuário' }}
                 </Button>
-                <Link :href="usersIndex()" class="rounded-md border px-3 py-2 text-sm font-medium hover:bg-accent">Cancelar</Link>
+                <Link
+                    :href="usersIndex()"
+                    class="rounded-md border px-3 py-2 text-sm font-medium hover:bg-accent"
+                    >Cancelar</Link
+                >
             </div>
         </form>
 
-        <form v-if="isEditing" class="max-w-2xl space-y-4 rounded-xl border bg-card p-5 shadow-sm" @submit.prevent="submitPassword">
+        <form
+            v-if="isEditing"
+            class="max-w-2xl space-y-4 rounded-xl border bg-card p-5 shadow-sm"
+            @submit.prevent="submitPassword"
+        >
             <h2 class="text-sm font-semibold">Alterar senha</h2>
             <div class="grid gap-4 sm:grid-cols-2">
                 <div class="grid gap-2">
                     <Label for="new_password">Nova senha</Label>
-                    <PasswordInput id="new_password" v-model="passwordForm.password" name="password" required />
+                    <PasswordInput
+                        id="new_password"
+                        v-model="passwordForm.password"
+                        name="password"
+                        required
+                    />
                     <InputError :message="passwordForm.errors.password" />
                 </div>
                 <div class="grid gap-2">
                     <Label for="new_password_confirmation">Confirmação</Label>
-                    <PasswordInput id="new_password_confirmation" v-model="passwordForm.password_confirmation" name="password_confirmation" required />
+                    <PasswordInput
+                        id="new_password_confirmation"
+                        v-model="passwordForm.password_confirmation"
+                        name="password_confirmation"
+                        required
+                    />
                 </div>
             </div>
-            <Button type="submit" :disabled="passwordForm.processing">Atualizar senha</Button>
+            <Button type="submit" :disabled="passwordForm.processing"
+                >Atualizar senha</Button
+            >
         </form>
     </div>
 </template>

@@ -11,6 +11,8 @@ class Permission extends Model
 {
     /**
      * Get the roles assigned to this permission.
+     *
+     * @return BelongsToMany<Role, $this>
      */
     public function roles(): BelongsToMany
     {

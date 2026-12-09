@@ -45,21 +45,33 @@ class ContactMessage extends Model
         ];
     }
 
+    /**
+     * @return HasMany<ContactMessageEvent, $this>
+     */
     public function events(): HasMany
     {
         return $this->hasMany(ContactMessageEvent::class);
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * @return HasMany<ContactMessageReply, $this>
+     */
     public function replies(): HasMany
     {
         return $this->hasMany(ContactMessageReply::class);
     }
 
+    /**
+     * @return HasMany<ContactMessageNote, $this>
+     */
     public function notes(): HasMany
     {
         return $this->hasMany(ContactMessageNote::class);

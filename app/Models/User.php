@@ -8,6 +8,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -42,6 +43,8 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 
     /**
      * Get the roles assigned to this user.
+     *
+     * @return BelongsToMany<Role, $this>
      */
     public function roles(): BelongsToMany
     {
@@ -268,14 +271,17 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     /**
      * Lock all active administrators in a stable order for critical mutations.
      */
-    private function lockActiveAdministrators()
+    /**
+     * @return EloquentCollection<int, User>
+     */
+    private function lockActiveAdministrators(): EloquentCollection
     {
         Role::query()
             ->where('slug', 'admin')
             ->lockForUpdate()
             ->firstOrFail();
 
-        return static::query()
+        return self::query()
             ->where('is_active', true)
             ->whereHas('roles', fn ($query) => $query->where('slug', 'admin'))
             ->orderBy('id')

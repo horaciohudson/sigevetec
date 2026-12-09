@@ -111,7 +111,10 @@ function destroyService(service: Service): void {
                                 {{ service.features.length }}
                             </td>
                             <td class="px-5 py-3 text-muted-foreground">
-                                {{ formatCurrency(service.starting_price) ?? 'Sob consulta' }}
+                                {{
+                                    formatCurrency(service.starting_price) ??
+                                    'Sob consulta'
+                                }}
                             </td>
                             <td class="px-5 py-3 text-muted-foreground">
                                 {{ service.sort_order }}
@@ -123,12 +126,17 @@ function destroyService(service: Service): void {
                                 >
                                     Destaque
                                 </span>
-                                <span v-else class="text-xs text-muted-foreground">
+                                <span
+                                    v-else
+                                    class="text-xs text-muted-foreground"
+                                >
                                     —
                                 </span>
                             </td>
                             <td class="px-5 py-3">
-                                <div class="flex items-center justify-end gap-1">
+                                <div
+                                    class="flex items-center justify-end gap-1"
+                                >
                                     <Link
                                         :href="serviceEdit(service.slug)"
                                         class="grid size-8 place-items-center rounded-md border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"

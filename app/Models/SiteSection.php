@@ -18,16 +18,28 @@ class SiteSection extends Model
         ];
     }
 
+    /**
+     * @param  Builder<SiteSection>  $query
+     * @return Builder<SiteSection>
+     */
     public function scopeForPage(Builder $query, string $page): Builder
     {
         return $query->where('page', $page);
     }
 
+    /**
+     * @param  Builder<SiteSection>  $query
+     * @return Builder<SiteSection>
+     */
     public function scopeEnabled(Builder $query): Builder
     {
         return $query->where('is_enabled', true);
     }
 
+    /**
+     * @param  Builder<SiteSection>  $query
+     * @return Builder<SiteSection>
+     */
     public function scopeOrdered(Builder $query): Builder
     {
         return $query->orderBy('sort_order')->orderBy('id');

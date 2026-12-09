@@ -135,8 +135,14 @@ class UserController extends Controller
         }
 
         try {
+            /** @var array{name: string, email: string} $attributes */
+            $attributes = [
+                'name' => $request->string('name')->toString(),
+                'email' => $request->string('email')->toString(),
+            ];
+
             $user->updateManagement(
-                $request->safe()->only(['name', 'email']),
+                $attributes,
                 $role,
                 $request->boolean('is_active'),
                 $request->user(),

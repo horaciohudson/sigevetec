@@ -17,11 +17,19 @@ class AboutValue extends Model
         ];
     }
 
+    /**
+     * @param  Builder<AboutValue>  $query
+     * @return Builder<AboutValue>
+     */
     public function scopeVisible(Builder $query): Builder
     {
         return $query->where('is_visible', true);
     }
 
+    /**
+     * @param  Builder<AboutValue>  $query
+     * @return Builder<AboutValue>
+     */
     public function scopeOrdered(Builder $query): Builder
     {
         return $query->orderBy('sort_order')->orderBy('id');

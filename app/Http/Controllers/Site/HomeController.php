@@ -34,14 +34,20 @@ class HomeController extends Controller
         ]);
     }
 
+    /**
+     * @return Collection<int, Service>
+     */
     private function selectedServices(?SiteSection $section): Collection
     {
         if ($section === null) {
             return collect();
         }
 
-        $settings = $section->settings ?? [];
-        $ids = array_values(array_filter(array_map('intval', $settings['selected_ids'] ?? [])));
+        $settings = $this->sectionSettings($section);
+        $selectedIds = $settings['selected_ids'] ?? [];
+        $ids = is_array($selectedIds)
+            ? array_values(array_filter(array_map('intval', $selectedIds)))
+            : [];
         $limit = max(0, (int) ($settings['limit'] ?? 0));
 
         $query = Service::query()->ordered();
@@ -53,20 +59,30 @@ class HomeController extends Controller
         $services = $query->get();
 
         if ($ids !== []) {
-            $services = $services->sortBy(fn (Service $service): int => array_search($service->getKey(), $ids, true))->values();
+            $services = $services->sortBy(function (Service $service) use ($ids): int {
+                $position = array_search($service->getKey(), $ids, true);
+
+                return $position === false ? PHP_INT_MAX : $position;
+            })->values();
         }
 
         return $limit > 0 ? $services->take($limit)->values() : $services;
     }
 
+    /**
+     * @return Collection<int, PortfolioItem>
+     */
     private function selectedProducts(?SiteSection $section): Collection
     {
         if ($section === null) {
             return collect();
         }
 
-        $settings = $section->settings ?? [];
-        $ids = array_values(array_filter(array_map('intval', $settings['selected_ids'] ?? [])));
+        $settings = $this->sectionSettings($section);
+        $selectedIds = $settings['selected_ids'] ?? [];
+        $ids = is_array($selectedIds)
+            ? array_values(array_filter(array_map('intval', $selectedIds)))
+            : [];
         $limit = max(0, (int) ($settings['limit'] ?? 0));
         $query = PortfolioItem::query()
             ->published()
@@ -85,20 +101,30 @@ class HomeController extends Controller
         $products = $query->get();
 
         if ($ids !== []) {
-            $products = $products->sortBy(fn (PortfolioItem $item): int => array_search($item->getKey(), $ids, true))->values();
+            $products = $products->sortBy(function (PortfolioItem $item) use ($ids): int {
+                $position = array_search($item->getKey(), $ids, true);
+
+                return $position === false ? PHP_INT_MAX : $position;
+            })->values();
         }
 
         return $limit > 0 ? $products->take($limit)->values() : $products;
     }
 
+    /**
+     * @return Collection<int, Project>
+     */
     private function selectedProjects(?SiteSection $section): Collection
     {
         if ($section === null) {
             return collect();
         }
 
-        $settings = $section->settings ?? [];
-        $ids = array_values(array_filter(array_map('intval', $settings['selected_ids'] ?? [])));
+        $settings = $this->sectionSettings($section);
+        $selectedIds = $settings['selected_ids'] ?? [];
+        $ids = is_array($selectedIds)
+            ? array_values(array_filter(array_map('intval', $selectedIds)))
+            : [];
         $limit = max(0, (int) ($settings['limit'] ?? 0));
         $query = Project::query()->latestDelivered();
 
@@ -109,9 +135,23 @@ class HomeController extends Controller
         $projects = $query->get();
 
         if ($ids !== []) {
-            $projects = $projects->sortBy(fn (Project $project): int => array_search($project->getKey(), $ids, true))->values();
+            $projects = $projects->sortBy(function (Project $project) use ($ids): int {
+                $position = array_search($project->getKey(), $ids, true);
+
+                return $position === false ? PHP_INT_MAX : $position;
+            })->values();
         }
 
         return $limit > 0 ? $projects->take($limit)->values() : $projects;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function sectionSettings(SiteSection $section): array
+    {
+        $settings = $section->getAttribute('settings');
+
+        return is_array($settings) ? $settings : [];
     }
 }

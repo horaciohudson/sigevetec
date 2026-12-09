@@ -49,51 +49,92 @@ defineOptions({
 
         <div class="grid gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]">
             <div class="space-y-5">
-                <section class="rounded-xl border bg-card p-6 text-card-foreground shadow-sm">
-                    <h1 class="text-xl font-semibold tracking-tight">{{ message.subject }}</h1>
+                <section
+                    class="rounded-xl border bg-card p-6 text-card-foreground shadow-sm"
+                >
+                    <h1 class="text-xl font-semibold tracking-tight">
+                        {{ message.subject }}
+                    </h1>
                     <p class="mt-2 text-xs text-muted-foreground">
-                        Enviada em {{ message.created_at ? formatDateTime(message.created_at) : '—' }}
+                        Enviada em
+                        {{
+                            message.created_at
+                                ? formatDateTime(message.created_at)
+                                : '—'
+                        }}
                     </p>
-                    <div class="mt-6 whitespace-pre-wrap text-sm leading-7">
+                    <div class="mt-6 text-sm leading-7 whitespace-pre-wrap">
                         {{ message.message }}
                     </div>
                 </section>
 
-                <section class="rounded-xl border bg-card text-card-foreground shadow-sm">
+                <section
+                    class="rounded-xl border bg-card text-card-foreground shadow-sm"
+                >
                     <div class="border-b px-6 py-4">
-                        <h2 class="text-sm font-semibold">Respostas da equipe</h2>
+                        <h2 class="text-sm font-semibold">
+                            Respostas da equipe
+                        </h2>
                     </div>
                     <div v-if="replies.length" class="divide-y">
-                        <article v-for="reply in replies" :key="reply.id" class="p-6">
-                            <div class="flex items-center gap-2 text-sm font-medium">
+                        <article
+                            v-for="reply in replies"
+                            :key="reply.id"
+                            class="p-6"
+                        >
+                            <div
+                                class="flex items-center gap-2 text-sm font-medium"
+                            >
                                 <Mail class="size-4 text-primary" />
                                 {{ reply.subject }}
                             </div>
                             <p class="mt-1 text-xs text-muted-foreground">
-                                Enviada em {{ reply.sent_at ? formatDateTime(reply.sent_at) : '—' }}
+                                Enviada em
+                                {{
+                                    reply.sent_at
+                                        ? formatDateTime(reply.sent_at)
+                                        : '—'
+                                }}
                             </p>
-                            <div class="mt-4 whitespace-pre-wrap text-sm leading-7">
+                            <div
+                                class="mt-4 text-sm leading-7 whitespace-pre-wrap"
+                            >
                                 {{ reply.body }}
                             </div>
                         </article>
                     </div>
-                    <div v-else class="px-6 py-10 text-sm text-muted-foreground">
+                    <div
+                        v-else
+                        class="px-6 py-10 text-sm text-muted-foreground"
+                    >
                         Ainda não há respostas enviadas para esta mensagem.
                     </div>
                 </section>
             </div>
 
-            <aside class="rounded-xl border bg-card p-6 text-card-foreground shadow-sm">
+            <aside
+                class="rounded-xl border bg-card p-6 text-card-foreground shadow-sm"
+            >
                 <div class="flex items-center gap-2 text-sm font-semibold">
                     <Clock3 class="size-4 text-primary" />
                     Histórico do atendimento
                 </div>
                 <div v-if="history.length" class="mt-5 space-y-5">
-                    <div v-for="item in history" :key="item.id" class="relative pl-6">
-                        <span class="absolute top-1.5 left-0 size-2 rounded-full bg-primary" />
+                    <div
+                        v-for="item in history"
+                        :key="item.id"
+                        class="relative pl-6"
+                    >
+                        <span
+                            class="absolute top-1.5 left-0 size-2 rounded-full bg-primary"
+                        />
                         <p class="text-sm font-medium">{{ item.label }}</p>
                         <p class="mt-1 text-xs text-muted-foreground">
-                            {{ item.created_at ? formatDateTime(item.created_at) : '—' }}
+                            {{
+                                item.created_at
+                                    ? formatDateTime(item.created_at)
+                                    : '—'
+                            }}
                         </p>
                     </div>
                 </div>

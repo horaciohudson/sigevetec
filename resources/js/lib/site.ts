@@ -50,10 +50,8 @@ export const projectAccents: Record<
     },
 };
 
-export const statusStyles: Record<
-    string,
-    { badge: string; dot: string }
-> = {    new: {
+export const statusStyles: Record<string, { badge: string; dot: string }> = {
+    new: {
         badge: 'border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300',
         dot: 'bg-cyan-500',
     },

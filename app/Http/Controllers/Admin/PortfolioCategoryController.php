@@ -38,6 +38,10 @@ class PortfolioCategoryController extends Controller
         return back()->with('success', 'Categoria removida.');
     }
 
+    /**
+     * @param  array<string, mixed>  $validated
+     * @return array<string, mixed>
+     */
     private function attributes(array $validated, ?PortfolioCategory $category = null): array
     {
         return [

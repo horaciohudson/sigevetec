@@ -30,21 +30,28 @@ defineOptions({
     <Head title="Área do cliente" />
 
     <div class="flex h-full flex-1 flex-col gap-6 overflow-x-auto p-4">
-        <section class="rounded-xl border bg-card p-6 text-card-foreground shadow-sm sm:p-8">
+        <section
+            class="rounded-xl border bg-card p-6 text-card-foreground shadow-sm sm:p-8"
+        >
             <p class="text-sm font-medium text-primary">SIGEVETEC</p>
             <h1 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
                 Olá, {{ $page.props.auth.user.name.split(' ')[0] }}!
             </h1>
-            <p class="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
+            <p
+                class="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base"
+            >
                 Bem-vindo à sua área pessoal no SIGEVETEC.
             </p>
         </section>
 
         <section>
             <div class="mb-4">
-                <h2 class="text-lg font-semibold tracking-tight">Atalhos principais</h2>
+                <h2 class="text-lg font-semibold tracking-tight">
+                    Atalhos principais
+                </h2>
                 <p class="mt-1 text-sm text-muted-foreground">
-                    Acesse rapidamente as informações e os caminhos mais importantes.
+                    Acesse rapidamente as informações e os caminhos mais
+                    importantes.
                 </p>
             </div>
 
@@ -55,8 +62,12 @@ defineOptions({
                 >
                     <CircleUserRound class="size-6 text-primary" />
                     <h3 class="mt-5 font-semibold">Meu perfil</h3>
-                    <p class="mt-1 text-sm text-muted-foreground">Acesse seus dados cadastrais.</p>
-                    <ArrowUpRight class="mt-5 size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <p class="mt-1 text-sm text-muted-foreground">
+                        Acesse seus dados cadastrais.
+                    </p>
+                    <ArrowUpRight
+                        class="mt-5 size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                 </Link>
 
                 <Link
@@ -65,8 +76,12 @@ defineOptions({
                 >
                     <Wrench class="size-6 text-emerald-500" />
                     <h3 class="mt-5 font-semibold">Serviços</h3>
-                    <p class="mt-1 text-sm text-muted-foreground">Conheça nossas soluções.</p>
-                    <ArrowUpRight class="mt-5 size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <p class="mt-1 text-sm text-muted-foreground">
+                        Conheça nossas soluções.
+                    </p>
+                    <ArrowUpRight
+                        class="mt-5 size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                 </Link>
 
                 <Link
@@ -75,8 +90,12 @@ defineOptions({
                 >
                     <BriefcaseBusiness class="size-6 text-violet-500" />
                     <h3 class="mt-5 font-semibold">Projetos</h3>
-                    <p class="mt-1 text-sm text-muted-foreground">Veja projetos já entregues.</p>
-                    <ArrowUpRight class="mt-5 size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <p class="mt-1 text-sm text-muted-foreground">
+                        Veja projetos já entregues.
+                    </p>
+                    <ArrowUpRight
+                        class="mt-5 size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                 </Link>
 
                 <Link
@@ -85,8 +104,12 @@ defineOptions({
                 >
                     <Mail class="size-6 text-cyan-500" />
                     <h3 class="mt-5 font-semibold">Contato</h3>
-                    <p class="mt-1 text-sm text-muted-foreground">Fale com a equipe SIGEVETEC.</p>
-                    <ArrowUpRight class="mt-5 size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <p class="mt-1 text-sm text-muted-foreground">
+                        Fale com a equipe SIGEVETEC.
+                    </p>
+                    <ArrowUpRight
+                        class="mt-5 size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                 </Link>
 
                 <Link
@@ -95,17 +118,26 @@ defineOptions({
                 >
                     <MessageSquare class="size-6 text-amber-500" />
                     <h3 class="mt-5 font-semibold">Minhas mensagens</h3>
-                    <p class="mt-1 text-sm text-muted-foreground">Acompanhe seus contatos e respostas.</p>
-                    <ArrowUpRight class="mt-5 size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <p class="mt-1 text-sm text-muted-foreground">
+                        Acompanhe seus contatos e respostas.
+                    </p>
+                    <ArrowUpRight
+                        class="mt-5 size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                 </Link>
             </div>
         </section>
 
-        <section class="flex flex-col gap-4 rounded-xl border bg-card p-6 text-card-foreground shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <section
+            class="flex flex-col gap-4 rounded-xl border bg-card p-6 text-card-foreground shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-8"
+        >
             <div>
                 <h2 class="text-lg font-semibold">Precisa de atendimento?</h2>
-                <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                    Entre em contato com a equipe SIGEVETEC para conhecer nossas soluções e solicitar informações.
+                <p
+                    class="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground"
+                >
+                    Entre em contato com a equipe SIGEVETEC para conhecer nossas
+                    soluções e solicitar informações.
                 </p>
             </div>
             <Link

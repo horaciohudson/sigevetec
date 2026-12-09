@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\PortfolioItemType;
 use App\Enums\PortfolioStatus;
+use Carbon\CarbonImmutable;
 use Database\Factories\PortfolioItemFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -11,7 +12,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use LogicException;
 
@@ -31,7 +31,7 @@ use LogicException;
  * @property string|null $github_url
  * @property string|null $documentation_url
  * @property bool $is_published
- * @property Carbon|null $published_at
+ * @property CarbonImmutable|null $published_at
  * @property bool $is_featured
  * @property int $sort_order
  */
@@ -62,14 +62,14 @@ class PortfolioItem extends Model
     protected static function booted(): void
     {
         static::creating(function (PortfolioItem $item): void {
-            $item->slug = static::uniqueSlug($item->slug ?: $item->title);
+            $item->slug = self::uniqueSlug($item->slug ?: $item->title);
             $item->synchronizePublicationDate();
             $item->assertValidParent();
         });
 
         static::updating(function (PortfolioItem $item): void {
             if ($item->isDirty('slug') || blank($item->slug)) {
-                $item->slug = static::uniqueSlug($item->slug ?: $item->title, $item);
+                $item->slug = self::uniqueSlug($item->slug ?: $item->title, $item);
             }
 
             $item->synchronizePublicationDate();
@@ -83,21 +83,33 @@ class PortfolioItem extends Model
         });
     }
 
+    /**
+     * @return BelongsTo<PortfolioItem, $this>
+     */
     public function parent(): BelongsTo
     {
         return $this->belongsTo(self::class, 'parent_id');
     }
 
+    /**
+     * @return HasMany<PortfolioItem, $this>
+     */
     public function children(): HasMany
     {
         return $this->hasMany(self::class, 'parent_id');
     }
 
+    /**
+     * @return BelongsTo<PortfolioCategory, $this>
+     */
     public function category(): BelongsTo
     {
         return $this->belongsTo(PortfolioCategory::class, 'category_id');
     }
 
+    /**
+     * @return HasMany<PortfolioImage, $this>
+     */
     public function images(): HasMany
     {
         return $this->hasMany(PortfolioImage::class);

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StorePortfolioImageRequest extends FormRequest
@@ -11,6 +12,9 @@ class StorePortfolioImageRequest extends FormRequest
         return $this->user()?->can('manageImages', $this->route('portfolioItem')) ?? false;
     }
 
+    /**
+     * @return array<string, ValidationRule|array<mixed>|string>
+     */
     public function rules(): array
     {
         return [

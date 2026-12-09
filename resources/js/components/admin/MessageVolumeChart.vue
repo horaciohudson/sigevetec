@@ -22,7 +22,10 @@ const coordinates = computed(() => {
     return props.points.map((point, index) => ({
         ...point,
         x: padding.left + (index / denominator) * chartWidth,
-        y: padding.top + chartHeight - (point.count / maxCount.value) * chartHeight,
+        y:
+            padding.top +
+            chartHeight -
+            (point.count / maxCount.value) * chartHeight,
     }));
 });
 
@@ -55,7 +58,7 @@ function labelVisible(index: number): boolean {
     <div v-if="points.length > 0" class="overflow-x-auto">
         <svg
             :viewBox="`0 0 ${width} ${height}`"
-            class="h-auto min-w-[520px] w-full"
+            class="h-auto w-full min-w-[520px]"
             role="img"
             aria-label="Volume de mensagens recebidas por período"
         >
@@ -64,8 +67,14 @@ function labelVisible(index: number): boolean {
                 :key="level"
                 :x1="padding.left"
                 :x2="width - padding.right"
-                :y1="padding.top + ((height - padding.top - padding.bottom) / 4) * (level - 1)"
-                :y2="padding.top + ((height - padding.top - padding.bottom) / 4) * (level - 1)"
+                :y1="
+                    padding.top +
+                    ((height - padding.top - padding.bottom) / 4) * (level - 1)
+                "
+                :y2="
+                    padding.top +
+                    ((height - padding.top - padding.bottom) / 4) * (level - 1)
+                "
                 class="stroke-border"
                 stroke-dasharray="3 5"
             />
@@ -86,7 +95,9 @@ function labelVisible(index: number): boolean {
                     class="fill-background stroke-primary"
                     stroke-width="2"
                 >
-                    <title>{{ point.label }}: {{ point.count }} mensagens</title>
+                    <title>
+                        {{ point.label }}: {{ point.count }} mensagens
+                    </title>
                 </circle>
                 <text
                     v-if="labelVisible(index)"
@@ -100,7 +111,10 @@ function labelVisible(index: number): boolean {
             </template>
         </svg>
     </div>
-    <div v-else class="grid min-h-48 place-items-center rounded-lg border border-dashed text-sm text-muted-foreground">
+    <div
+        v-else
+        class="grid min-h-48 place-items-center rounded-lg border border-dashed text-sm text-muted-foreground"
+    >
         Nenhuma mensagem recebida no período selecionado.
     </div>
 </template>

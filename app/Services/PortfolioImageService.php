@@ -35,7 +35,9 @@ class PortfolioImageService
                 return $image->fresh();
             });
         } catch (\Throwable $exception) {
-            $disk->delete($path);
+            if (is_string($path)) {
+                $disk->delete($path);
+            }
 
             throw $exception;
         }

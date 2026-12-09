@@ -196,7 +196,10 @@ const cards = computed(() => [
                 </Link>
             </div>
             <div class="flex items-center gap-2">
-                <label for="dashboard-period" class="text-xs text-muted-foreground">
+                <label
+                    for="dashboard-period"
+                    class="text-xs text-muted-foreground"
+                >
                     Período
                 </label>
                 <select
@@ -245,10 +248,14 @@ const cards = computed(() => [
         </div>
 
         <div class="grid gap-4 lg:grid-cols-3">
-            <div class="rounded-xl border bg-card p-5 text-card-foreground shadow-sm lg:col-span-2">
+            <div
+                class="rounded-xl border bg-card p-5 text-card-foreground shadow-sm lg:col-span-2"
+            >
                 <div class="flex items-start justify-between gap-4">
                     <div>
-                        <h2 class="text-sm font-semibold">Volume de mensagens</h2>
+                        <h2 class="text-sm font-semibold">
+                            Volume de mensagens
+                        </h2>
                         <p class="mt-0.5 text-xs text-muted-foreground">
                             Mensagens recebidas no período selecionado
                         </p>
@@ -260,7 +267,9 @@ const cards = computed(() => [
                 </div>
             </div>
 
-            <div class="rounded-xl border bg-card p-5 text-card-foreground shadow-sm">
+            <div
+                class="rounded-xl border bg-card p-5 text-card-foreground shadow-sm"
+            >
                 <h2 class="text-sm font-semibold">Produtividade</h2>
                 <p class="mt-0.5 text-xs text-muted-foreground">
                     Somente respostas enviadas com sucesso
@@ -272,26 +281,36 @@ const cards = computed(() => [
                             <dt class="text-sm">Primeira resposta</dt>
                         </div>
                         <dd class="text-right text-sm font-semibold">
-                            {{ formatMinutes(productivity.firstResponseMinutes) }}
-                            <span class="block text-[11px] font-normal text-muted-foreground">
+                            {{
+                                formatMinutes(productivity.firstResponseMinutes)
+                            }}
+                            <span
+                                class="block text-[11px] font-normal text-muted-foreground"
+                            >
                                 {{ productivity.firstResponseSamples }} amostras
                             </span>
                         </dd>
                     </div>
-                    <div class="flex items-start justify-between gap-3 border-t pt-4">
+                    <div
+                        class="flex items-start justify-between gap-3 border-t pt-4"
+                    >
                         <div class="flex items-center gap-2">
                             <Archive class="size-4 text-primary" />
                             <dt class="text-sm">Até arquivamento</dt>
                         </div>
                         <dd class="text-right text-sm font-semibold">
                             {{ formatMinutes(productivity.archiveMinutes) }}
-                            <span class="block text-[11px] font-normal text-muted-foreground">
-                                {{ productivity.archiveSamples }} eventos message_archived
+                            <span
+                                class="block text-[11px] font-normal text-muted-foreground"
+                            >
+                                {{ productivity.archiveSamples }} eventos
+                                message_archived
                             </span>
                         </dd>
                     </div>
                     <div class="border-t pt-4 text-xs text-muted-foreground">
-                        {{ stats.failedReplies }} respostas falharam e foram excluídas das médias.
+                        {{ stats.failedReplies }} respostas falharam e foram
+                        excluídas das médias.
                     </div>
                 </dl>
             </div>

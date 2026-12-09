@@ -19,7 +19,8 @@ class ProjectFactory extends Factory
      */
     public function definition(): array
     {
-        $title = fake()->unique()->words(3, true);
+        $words = fake()->unique()->words(3, true);
+        $title = is_string($words) ? $words : implode(' ', $words);
         $category = fake()->randomElement(ProjectCategory::cases());
 
         return [

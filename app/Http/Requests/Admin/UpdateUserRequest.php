@@ -31,7 +31,9 @@ class UpdateUserRequest extends FormRequest
                 'required',
                 'email',
                 'max:255',
-                Rule::unique('users', 'email')->ignore($this->route('user')->getKey()),
+                Rule::unique('users', 'email')->ignore(
+                    $this->route('user') instanceof User ? $this->route('user')->getKey() : null,
+                ),
             ],
             'role' => ['required', Rule::exists(Role::class, 'slug')],
             'is_active' => ['required', 'boolean'],

@@ -40,7 +40,7 @@ class InstitutionalContentService
 
             return $savedSection;
         } catch (\Throwable $exception) {
-            if ($newPath !== null) {
+            if (is_string($newPath)) {
                 $disk->delete($newPath);
             }
 

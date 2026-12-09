@@ -17,11 +17,19 @@ class AboutTimelineItem extends Model
         ];
     }
 
+    /**
+     * @param  Builder<AboutTimelineItem>  $query
+     * @return Builder<AboutTimelineItem>
+     */
     public function scopeVisible(Builder $query): Builder
     {
         return $query->where('is_visible', true);
     }
 
+    /**
+     * @param  Builder<AboutTimelineItem>  $query
+     * @return Builder<AboutTimelineItem>
+     */
     public function scopeOrdered(Builder $query): Builder
     {
         return $query->orderBy('sort_order')->orderBy('id');

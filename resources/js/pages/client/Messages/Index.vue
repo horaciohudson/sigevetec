@@ -26,7 +26,9 @@ defineOptions({
     <div class="flex h-full flex-1 flex-col gap-5 overflow-x-auto p-4">
         <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-                <h1 class="text-2xl font-semibold tracking-tight">Minhas mensagens</h1>
+                <h1 class="text-2xl font-semibold tracking-tight">
+                    Minhas mensagens
+                </h1>
                 <p class="mt-1 text-sm text-muted-foreground">
                     Acompanhe os contatos enviados à equipe SIGEVETEC.
                 </p>
@@ -49,31 +51,53 @@ defineOptions({
                     >
                         <div class="min-w-0 flex-1">
                             <div class="flex flex-wrap items-center gap-2">
-                                <h2 class="truncate text-sm font-semibold">{{ message.subject }}</h2>
+                                <h2 class="truncate text-sm font-semibold">
+                                    {{ message.subject }}
+                                </h2>
                                 <span
                                     class="rounded-full border px-2 py-0.5 text-[10px] font-medium"
-                                    :class="statusStyles[message.status]?.badge ?? ''"
+                                    :class="
+                                        statusStyles[message.status]?.badge ??
+                                        ''
+                                    "
                                 >
                                     {{ message.status_label }}
                                 </span>
                             </div>
                             <p class="mt-1 text-xs text-muted-foreground">
-                                Enviada em {{ message.created_at ? formatDateTime(message.created_at) : '—' }}
-                                · Atualizada em {{ message.updated_at ? formatDateTime(message.updated_at) : '—' }}
+                                Enviada em
+                                {{
+                                    message.created_at
+                                        ? formatDateTime(message.created_at)
+                                        : '—'
+                                }}
+                                · Atualizada em
+                                {{
+                                    message.updated_at
+                                        ? formatDateTime(message.updated_at)
+                                        : '—'
+                                }}
                             </p>
                         </div>
-                        <ArrowUpRight class="size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        <ArrowUpRight
+                            class="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        />
                     </Link>
                 </li>
             </ul>
 
             <div v-else class="grid place-items-center px-6 py-16 text-center">
-                <span class="grid size-12 place-items-center rounded-full bg-muted text-muted-foreground">
+                <span
+                    class="grid size-12 place-items-center rounded-full bg-muted text-muted-foreground"
+                >
                     <Inbox class="size-5" />
                 </span>
-                <h2 class="mt-4 text-sm font-semibold">Nenhuma mensagem encontrada</h2>
+                <h2 class="mt-4 text-sm font-semibold">
+                    Nenhuma mensagem encontrada
+                </h2>
                 <p class="mt-1 max-w-sm text-sm text-muted-foreground">
-                    As mensagens enviadas enquanto você estava conectado aparecerão aqui.
+                    As mensagens enviadas enquanto você estava conectado
+                    aparecerão aqui.
                 </p>
             </div>
         </div>

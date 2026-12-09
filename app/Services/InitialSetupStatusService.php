@@ -11,6 +11,7 @@ use App\Models\Service;
 use App\Models\SiteSection;
 use App\Models\SiteSetting;
 use App\Models\SiteSocialLink;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Schema;
 
 class InitialSetupStatusService
@@ -86,16 +87,23 @@ class InitialSetupStatusService
         return $this->step('seo', 'SEO', [
             $this->item('meta_title', 'Meta title', filled($setting?->meta_title), true, 'Configure o título padrão.', 'admin.site-settings.edit'),
             $this->item('meta_description', 'Meta description', filled($setting?->meta_description), true, 'Configure a descrição padrão.', 'admin.site-settings.edit'),
-            $this->item('open_graph', 'Open Graph', filled($setting?->og_title) && filled($setting?->og_description), false, 'Opcional.', 'admin.site-settings.edit'),
-            $this->item('robots', 'Indexação e rastreamento', $setting !== null && $setting->robots_index !== null && $setting->robots_follow !== null, true, 'Revise as opções de robots.', 'admin.site-settings.edit'),
+            $this->item('open_graph', 'Open Graph', $this->hasOpenGraph($setting), false, 'Opcional.', 'admin.site-settings.edit'),
+            $this->item('robots', 'Indexação e rastreamento', $this->hasRobotDirectives($setting), true, 'Revise as opções de robots.', 'admin.site-settings.edit'),
             $this->item('og_image', 'Imagem Open Graph', filled($setting?->og_image_path), false, 'Opcional.', 'admin.site-settings.edit'),
         ]);
     }
 
-    /** @return array<string, mixed> */
-    private function contentStep($homeSections, $aboutSections, $contactSections, bool $hasTimelineTable, bool $hasValuesTable): array
+    /**
+     * @param  Collection<int, SiteSection>  $homeSections
+     * @param  Collection<int, SiteSection>  $aboutSections
+     * @param  Collection<int, SiteSection>  $contactSections
+     * @return array<string, mixed>
+     */
+    private function contentStep(Collection $homeSections, Collection $aboutSections, Collection $contactSections, bool $hasTimelineTable, bool $hasValuesTable): array
     {
-        $demo = $homeSections->contains(fn (SiteSection $section): bool => ($section->settings['is_demo'] ?? false) === true);
+        $demo = $homeSections->contains(
+            fn (SiteSection $section): bool => $this->isDemoSection($section),
+        );
         $services = Service::query()->exists();
         $products = PortfolioItem::query()->published()->products()->exists();
         $projects = Project::query()->exists();
@@ -148,12 +156,18 @@ class InitialSetupStatusService
         ]);
     }
 
-    /** @param array<int, array<string, mixed>> $items */
+    /**
+     * @param  array<int, array<string, mixed>>  $items
+     * @return array{key: string, label: string, items: array<int, array<string, mixed>>}
+     */
     private function step(string $key, string $label, array $items): array
     {
         return ['key' => $key, 'label' => $label, 'items' => $items];
     }
 
+    /**
+     * @return array{key: string, label: string, state: string, required: bool, reason: string, route: ?string, url: ?string}
+     */
     private function item(string $key, string $label, bool $completed, bool $required, string $reason, ?string $route, ?string $state = null): array
     {
         return [
@@ -172,6 +186,32 @@ class InitialSetupStatusService
         return $setting !== null
             && collect(['primary_color', 'secondary_color', 'accent_color', 'theme_color'])
                 ->every(fn (string $color): bool => filled($setting->{$color}));
+    }
+
+    private function hasOpenGraph(?SiteSetting $setting): bool
+    {
+        if ($setting === null) {
+            return false;
+        }
+
+        return filled($setting->og_title) && filled($setting->og_description);
+    }
+
+    private function hasRobotDirectives(?SiteSetting $setting): bool
+    {
+        if ($setting === null) {
+            return false;
+        }
+
+        return $setting->getRawOriginal('robots_index') !== null
+            && $setting->getRawOriginal('robots_follow') !== null;
+    }
+
+    private function isDemoSection(SiteSection $section): bool
+    {
+        $settings = $section->getAttribute('settings');
+
+        return is_array($settings) && ($settings['is_demo'] ?? false) === true;
     }
 
     /** @param array<int, string> $states */

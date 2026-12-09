@@ -39,6 +39,9 @@ class PortfolioImage extends Model
         });
     }
 
+    /**
+     * @return BelongsTo<PortfolioItem, $this>
+     */
     public function portfolioItem(): BelongsTo
     {
         return $this->belongsTo(PortfolioItem::class);

@@ -23,6 +23,9 @@ class PortfolioCategory extends Model
     /** @use HasFactory<PortfolioCategoryFactory> */
     use HasFactory;
 
+    /**
+     * @return HasMany<PortfolioItem, $this>
+     */
     public function items(): HasMany
     {
         return $this->hasMany(PortfolioItem::class, 'category_id');

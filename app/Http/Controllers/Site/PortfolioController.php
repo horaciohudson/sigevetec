@@ -32,7 +32,7 @@ class PortfolioController
                 'category:id,name,slug',
                 'images' => fn ($images) => $images->where('is_cover', true)->orderBy('sort_order')->limit(1),
             ])
-            ->withCount(['children as published_modules_count' => fn (Builder $modules): Builder => $modules->published()])
+            ->withCount(['children as published_modules_count' => fn (Builder $modules): Builder => $modules->where('is_published', true)])
             ->orderByDesc('is_featured')
             ->orderBy('sort_order')
             ->orderBy('title')

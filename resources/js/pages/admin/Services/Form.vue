@@ -42,9 +42,7 @@ const form = useForm({
     sort_order: props.service?.sort_order ?? 0,
 });
 
-const previewIcon = computed(
-    () => serviceIcons[form.icon] ?? Sparkles,
-);
+const previewIcon = computed(() => serviceIcons[form.icon] ?? Sparkles);
 
 defineOptions({
     layout: {
@@ -103,7 +101,9 @@ function submit(): void {
                         <component :is="previewIcon" class="size-5" />
                     </span>
                     <div>
-                        <h2 class="text-sm font-semibold">Conteúdo do serviço</h2>
+                        <h2 class="text-sm font-semibold">
+                            Conteúdo do serviço
+                        </h2>
                         <p class="text-xs text-muted-foreground">
                             O ícone acima reflete a seleção ao lado.
                         </p>
