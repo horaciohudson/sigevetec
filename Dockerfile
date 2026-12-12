@@ -1,3 +1,4 @@
+
 FROM node:24-bookworm-slim AS node-runtime
 
 FROM php:8.5-fpm-bookworm AS php-runtime-base
@@ -101,6 +102,9 @@ RUN mkdir -p \
         storage/logs \
     && rm -f bootstrap/cache/*.php \
     && ln -s /var/www/html/storage/app/public /var/www/html/public/storage \
+    && chown root:root /var/www/html \
+    && chmod 755 /var/www/html \
+    && chmod -R a+rX /var/www/html \
     && chown -R www-data:www-data bootstrap/cache storage
 
 COPY docker/php/opcache.ini /usr/local/etc/php/conf.d/opcache.ini
