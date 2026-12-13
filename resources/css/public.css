@@ -781,6 +781,31 @@ button {
     min-width: 0;
     max-width: 43rem;
 }
+.about-hero-grid-no-media {
+    grid-template-columns: minmax(0, 1fr);
+}
+.about-hero-grid-no-media .about-hero-copy {
+    max-width: 100%;
+}
+.about-hero-side {
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+}
+.about-hero-media {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--public-border);
+    border-radius: var(--public-radius-xl);
+    background: var(--public-surface-glass);
+    box-shadow: var(--public-shadow-soft);
+}
+.about-hero-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
 .about-hero-copy h1 {
     max-width: 42rem;
     margin: 1.35rem 0 1.35rem;
