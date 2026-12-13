@@ -794,6 +794,7 @@ button {
 }
 .about-hero-media {
     min-width: 0;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     border: 1px solid var(--public-border);
     border-radius: var(--public-radius-xl);
@@ -803,8 +804,8 @@ button {
 .about-hero-media img {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
+    height: 100%;
+    object-fit: contain;
 }
 .about-hero-copy h1 {
     max-width: 42rem;
