@@ -22,9 +22,11 @@ use App\Models\SiteSection;
 use App\Models\SiteSetting;
 use App\Services\HomeDemoContentService;
 use App\Services\InstitutionalContentService;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -103,13 +105,35 @@ class InstitutionalContentController extends Controller
     public function storeHomeSection(StoreHomeSectionRequest $request, InstitutionalContentService $content): RedirectResponse
     {
         Gate::authorize('createInstitutionalContent');
-        $section = SiteSection::query()->create([...$request->safe()->except(['image']), 'page' => 'home']);
+
+        try {
+            $section = SiteSection::query()->create([...$request->safe()->except(['image']), 'page' => 'home']);
+        } catch (QueryException $exception) {
+            if (! $this->isHomeSectionKeyConflict($exception)) {
+                throw $exception;
+            }
+
+            throw ValidationException::withMessages([
+                'key' => 'Esta chave já está em uso nesta página. A chave identifica a finalidade da seção (por exemplo: hero, services ou products) e deve ser única dentro da página. Para criar outra seção: informe uma chave diferente. Ajuste a ordem de exibição no campo Ordem, se necessário. Alterar apenas a ordem não permite reutilizar uma chave já cadastrada.',
+            ]);
+        }
 
         if ($request->hasFile('image')) {
             $content->updateSection($section, [], $request->file('image'));
         }
 
         return back()->with('success', 'Seção da Home criada.');
+    }
+
+    private function isHomeSectionKeyConflict(QueryException $exception): bool
+    {
+        $message = $exception->getMessage();
+
+        return $exception->getCode() === '23000'
+            && (
+                str_contains($message, 'site_sections_page_key_unique')
+                || (str_contains($message, 'site_sections.page') && str_contains($message, 'site_sections.key'))
+            );
     }
 
     public function updateHomeSection(UpdateHomeSectionRequest $request, SiteSection $siteSection, InstitutionalContentService $content): RedirectResponse

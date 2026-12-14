@@ -70,6 +70,55 @@ test('authorized administrators can create and update home sections', function (
         ->and($section->fresh()->is_enabled)->toBeFalse();
 });
 
+test('home section keys must be unique within home and return a helpful validation message', function (): void {
+    $admin = homeContentAdmin();
+
+    SiteSection::query()->create([
+        'page' => 'home',
+        'key' => 'hero',
+        'title' => 'Seção existente',
+        'sort_order' => 1,
+        'is_enabled' => true,
+    ]);
+
+    $response = $this->actingAs($admin)
+        ->post(route('admin.institutional-content.home.sections.store'), [
+            'key' => 'hero',
+            'title' => 'Tentativa duplicada',
+            'sort_order' => 2,
+            'is_enabled' => true,
+        ]);
+
+    $response->assertSessionHasErrors([
+        'key' => 'Esta chave já está em uso nesta página. A chave identifica a finalidade da seção (por exemplo: hero, services ou products) e deve ser única dentro da página. Para criar outra seção: informe uma chave diferente. Ajuste a ordem de exibição no campo Ordem, se necessário. Alterar apenas a ordem não permite reutilizar uma chave já cadastrada.',
+    ])->assertSessionHas('_old_input.key', 'hero');
+
+    expect(SiteSection::query()->where('page', 'home')->where('key', 'hero')->count())->toBe(1);
+});
+
+test('home section keys can be reused on another page', function (): void {
+    $admin = homeContentAdmin();
+
+    SiteSection::query()->create([
+        'page' => 'about',
+        'key' => 'hero',
+        'title' => 'Seção Sobre',
+        'sort_order' => 1,
+        'is_enabled' => true,
+    ]);
+
+    $this->actingAs($admin)
+        ->post(route('admin.institutional-content.home.sections.store'), [
+            'key' => 'hero',
+            'title' => 'Seção Home',
+            'sort_order' => 1,
+            'is_enabled' => true,
+        ])
+        ->assertRedirect();
+
+    expect(SiteSection::query()->where('key', 'hero')->count())->toBe(2);
+});
+
 test('home consumes selected and eligible services products and projects in configured order', function (): void {
     $serviceA = Service::factory()->create(['title' => 'Serviço A', 'sort_order' => 1]);
     $serviceB = Service::factory()->create(['title' => 'Serviço B', 'sort_order' => 2]);
