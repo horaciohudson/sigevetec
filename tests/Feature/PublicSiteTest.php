@@ -50,6 +50,28 @@ test('the landing page renders configured sections without fictional fallback co
         ->assertDontSeeText('98%');
 });
 
+test('the home hero renders its image in a separate responsive media column', function (): void {
+    SiteSection::query()->create([
+        'page' => 'home',
+        'key' => 'hero',
+        'title' => 'Tecnologia que transforma ideias em soluções.',
+        'subtitle' => 'Tecnologia e inovação',
+        'content' => 'Texto institucional da Home.',
+        'image_path' => 'sections/home-hero.webp',
+        'image_alt' => 'Imagem do Hero da Home',
+        'sort_order' => 1,
+        'is_enabled' => true,
+    ]);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('class="container home-hero-grid"', false)
+        ->assertSee('class="home-copy"', false)
+        ->assertSee('class="home-hero-media"', false)
+        ->assertSee('src="'.asset('storage/sections/home-hero.webp').'"', false)
+        ->assertSee('class="home-hero-media"><img', false);
+});
+
 test('authenticated users see dashboard and logout in the public navigation', function () {
     $user = User::factory()->create();
 
