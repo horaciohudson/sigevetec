@@ -314,9 +314,9 @@ button {
 }
 .home-hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(26rem, 0.95fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     align-items: center;
-    gap: 3.75rem;
+    gap: 4rem;
 }
 .home-copy {
     min-width: 0;
@@ -326,7 +326,8 @@ button {
     max-width: 39rem;
     margin-top: 1.4rem;
 }
-.home-hero-media {
+.home-hero-media,
+.about-hero-media {
     min-width: 0;
     aspect-ratio: 16 / 9;
     overflow: hidden;
@@ -335,10 +336,10 @@ button {
     background: var(--public-surface-glass);
     box-shadow: var(--public-shadow-soft);
 }
-.home-hero-media img {
+.home-hero-media img,
+.about-hero-media img {
     display: block;
     width: 100%;
-    max-width: 100%;
     height: 100%;
     object-fit: contain;
 }
@@ -807,21 +808,6 @@ button {
     display: grid;
     gap: 1.5rem;
     min-width: 0;
-}
-.about-hero-media {
-    min-width: 0;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    border: 1px solid var(--public-border);
-    border-radius: var(--public-radius-xl);
-    background: var(--public-surface-glass);
-    box-shadow: var(--public-shadow-soft);
-}
-.about-hero-media img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
 }
 .about-hero-copy h1 {
     max-width: 42rem;
